@@ -1,0 +1,62 @@
+{
+  "singletons": 27,
+  "wide": 6,
+  "accepted": 27,
+  "correct_accepted": 27,
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "torch": "2.16.0+cpu",
+  "sklearn": "1.9.1",
+  "xgboost": "3.2.0",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "rows": 2160,
+  "over30": 247,
+  "invalid_apoe": 5,
+  "efficiency_over100": 9,
+  "post_event_train": 149,
+  "partition": [
+    144,
+    48,
+    48
+  ],
+  "shapes": [
+    [
+      48,
+      3,
+      86
+    ],
+    [
+      48,
+      3,
+      272
+    ],
+    [
+      48,
+      96
+    ]
+  ],
+  "history_responses": 31,
+  "time_responses": 48,
+  "seed_range": {
+    "f1": {
+      "min": 0.8370098039215687,
+      "max": 0.8370098039215687
+    },
+    "sensitivity": {
+      "min": 0.4,
+      "max": 0.4
+    },
+    "conversion_auc": {
+      "min": 0.8695652173913043,
+      "max": 0.8869565217391304
+    },
+    "coverage": {
+      "min": 1.0,
+      "max": 1.0
+    },
+    "mean_set_size": {
+      "min": 1.3958333333333333,
+      "max": 1.4583333333333333
+    }
+  }
+}

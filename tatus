@@ -1,0 +1,47 @@
+warning: in the working copy of 'app/components/charts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/components/visualizations.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/main.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/pages/01_Participant_Profile.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/pages/02_Biomarker_Analysis.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/pages/03_Trajectory_Prediction.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/pages/04_Research_Report.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'run.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data_pipeline/loader.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data_pipeline/preprocessing.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data_pipeline/validation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/evaluation/ablation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/evaluation/metrics.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/fusion/feature_fusion.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/fusion/trajectory_encoder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/modules/behavioral.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/modules/clinical.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/modules/genomics.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/modules/neuroimaging.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/uncertainty/calibration.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/uncertainty/monte_carlo.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/utils/config.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/utils/helpers.py', LF will be replaced by CRLF the next time Git touches it
+ app/components/charts.py              |  20 [32m++++[m
+ app/components/visualizations.py      |  12 [32m+++[m
+ app/main.py                           | 108 [32m+++++++++++++++++++++[m
+ app/pages/01_Participant_Profile.py   |  19 [32m++++[m
+ app/pages/02_Biomarker_Analysis.py    |  27 [32m++++++[m
+ app/pages/03_Trajectory_Prediction.py |   7 [32m++[m
+ app/pages/04_Research_Report.py       |  46 [32m+++++++++[m
+ run.py                                | 176 [32m++++++++++++++++++++++++++++++++++[m
+ src/data_pipeline/loader.py           |  47 [32m+++++++++[m
+ src/data_pipeline/preprocessing.py    |  32 [32m+++++++[m
+ src/data_pipeline/validation.py       |  18 [32m++++[m
+ src/evaluation/ablation.py            |  31 [32m++++++[m
+ src/evaluation/metrics.py             |  41 [32m++++++++[m
+ src/fusion/feature_fusion.py          |  26 [32m+++++[m
+ src/fusion/trajectory_encoder.py      |  19 [32m++++[m
+ src/modules/behavioral.py             |  16 [32m++++[m
+ src/modules/clinical.py               |  23 [32m+++++[m
+ src/modules/genomics.py               |  18 [32m++++[m
+ src/modules/neuroimaging.py           |  23 [32m+++++[m
+ src/uncertainty/calibration.py        |   9 [32m++[m
+ src/uncertainty/monte_carlo.py        |  15 [32m+++[m
+ src/utils/config.py                   |   7 [32m++[m
+ src/utils/helpers.py                  |  23 [32m+++++[m
+ 23 files changed, 763 insertions(+)

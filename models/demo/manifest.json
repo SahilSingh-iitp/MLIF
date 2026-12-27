@@ -1,0 +1,152 @@
+{
+  "architecture": "MLIF-272-BiLSTM-v1",
+  "artifacts": {
+    "demo.csv": "7e4b7d1244108ccdf0f69b92fc3b1bbce0cb10855a972745aa8e496f91448954",
+    "model.pt": "0fad13d2c1c0b7c85e2b5387965d4017a12141ded21244be1d4ddb314eaf7d83",
+    "report.json": "becd3b23ff4c1e85b7a4377cbba6c98ab704b2eb20a64914d9d804a77cf155df",
+    "stats.npz": "a326ab642b6156ac42a92149da17b0a70b28485289c9a00e1b928275c67dbefb",
+    "tree.json": "8f6c55e16069c7578172230416c32ffc11eeb2d3ce948eef442af6f9f1ec4d99"
+  },
+  "checkpoint": "demo",
+  "config": {
+    "app_seed": 77,
+    "baseline_seeds": [
+      80,
+      81,
+      82,
+      83
+    ],
+    "batch_size": 48,
+    "calibration": 0.95,
+    "compare": true,
+    "crossfit": 0,
+    "dropout": 0.35,
+    "epochs": 12,
+    "evaluation_seed": "continued training RNG",
+    "learning_rate": 0.003,
+    "mc_passes": 50,
+    "modality_dropout": 0.18,
+    "neural_seed": 7,
+    "optimizer": "AdamW",
+    "simulation_seed": 19,
+    "split_seed": 7,
+    "tree": {
+      "depth": 2,
+      "estimators": 20
+    },
+    "tree_seed": 3,
+    "version": "2.0",
+    "volume_inputs": false
+  },
+  "dataset_type": "original Phase 2 simulation",
+  "date_basis": "Estimated from model.pt modification date UTC. Exact training timestamp unavailable.",
+  "designation": "synthetic",
+  "endpoint": "CDR-progression-v1",
+  "evaluation": {
+    "auroc": {
+      "Converter": 0.9473684210526315,
+      "MCI": 0.9565217391304348,
+      "Stable": 1.0
+    },
+    "concordance": 0.8764044943820225,
+    "conversion_auc": 0.9130434782608696,
+    "coverage": 1.0,
+    "ece": 0.12893275668223703,
+    "f1": 0.8298316355404641,
+    "km": [
+      [
+        0,
+        1.0
+      ],
+      [
+        18.0,
+        0.8181818181818181
+      ],
+      [
+        24.0,
+        0.6969696969696969
+      ],
+      [
+        30.0,
+        0.515151515151515
+      ]
+    ],
+    "mean_set_size": 1.3541666666666667,
+    "n": 48,
+    "reliability": [
+      [
+        1,
+        0.5814356207847595,
+        1.0
+      ],
+      [
+        3,
+        0.6462187170982361,
+        0.0
+      ],
+      [
+        2,
+        0.7512043714523315,
+        0.5
+      ],
+      [
+        2,
+        0.8769810199737549,
+        0.0
+      ],
+      [
+        40,
+        0.9893795251846313,
+        0.95
+      ]
+    ],
+    "sensitivity": 0.6,
+    "specificity": 0.8695652173913043
+  },
+  "feature_order": [
+    "hippocampus",
+    "thickness",
+    "dmn",
+    "fdg",
+    "amyloid_pet",
+    "tau_pet",
+    "e4",
+    "e2",
+    "prs",
+    "rare",
+    "ptau217",
+    "ab42_40",
+    "nfl",
+    "gfap",
+    "mmse",
+    "moca",
+    "adas",
+    "hba1c",
+    "sbp",
+    "dbp",
+    "bmi",
+    "age",
+    "gait_speed",
+    "step_cv",
+    "cadence_cv",
+    "asymmetry",
+    "waso",
+    "efficiency",
+    "rem_frag",
+    "pause_ratio",
+    "articulation",
+    "lexical",
+    "latency",
+    "symbol",
+    "trail"
+  ],
+  "manifest_sha256": "e84e65c7c9af5cbfa21d349b7ae41b9f65d66c876996ed9190622f83a095c71b",
+  "provenance": {
+    "basis": "demo.csv bytes",
+    "dataset_sha256": "7e4b7d1244108ccdf0f69b92fc3b1bbce0cb10855a972745aa8e496f91448954",
+    "origin": "retrospective registration using Phase 3 audit and saved reports"
+  },
+  "schema": 1,
+  "training_date": "2026-12-27",
+  "training_participants": 144
+}

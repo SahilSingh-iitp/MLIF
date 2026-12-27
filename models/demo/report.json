@@ -1,0 +1,219 @@
+{
+  "test": {
+    "n": 48,
+    "f1": 0.8298316355404641,
+    "auroc": {
+      "Stable": 1.0,
+      "MCI": 0.9565217391304348,
+      "Converter": 0.9473684210526315
+    },
+    "conversion_auc": 0.9130434782608696,
+    "sensitivity": 0.6,
+    "specificity": 0.8695652173913043,
+    "concordance": 0.8764044943820225,
+    "km": [
+      [
+        0,
+        1.0
+      ],
+      [
+        18.0,
+        0.8181818181818181
+      ],
+      [
+        24.0,
+        0.6969696969696969
+      ],
+      [
+        30.0,
+        0.515151515151515
+      ]
+    ],
+    "reliability": [
+      [
+        1,
+        0.5814356207847595,
+        1.0
+      ],
+      [
+        3,
+        0.6462187170982361,
+        0.0
+      ],
+      [
+        2,
+        0.7512043714523315,
+        0.5
+      ],
+      [
+        2,
+        0.8769810199737549,
+        0.0
+      ],
+      [
+        40,
+        0.9893795251846313,
+        0.95
+      ]
+    ],
+    "ece": 0.12893275668223703,
+    "coverage": 1.0,
+    "mean_set_size": 1.3541666666666667
+  },
+  "ablations": {
+    "Imaging + Genomics + Clinical + Behavior": {
+      "f1": 0.8298316355404641,
+      "conversion_auc": 0.9130434782608696
+    },
+    "Imaging + Genomics + Clinical": {
+      "f1": 0.7030603804797354,
+      "conversion_auc": 0.7304347826086957
+    },
+    "Imaging + Genomics + Behavior": {
+      "f1": 0.7694540513833993,
+      "conversion_auc": 0.8695652173913044
+    },
+    "Imaging + Genomics": {
+      "f1": 0.6251152832674572,
+      "conversion_auc": 0.6217391304347826
+    },
+    "Imaging + Clinical + Behavior": {
+      "f1": 0.875,
+      "conversion_auc": 0.9086956521739131
+    },
+    "Imaging + Clinical": {
+      "f1": 0.7521429942944918,
+      "conversion_auc": 0.7260869565217392
+    },
+    "Imaging + Behavior": {
+      "f1": 0.7705059277639924,
+      "conversion_auc": 0.9043478260869565
+    },
+    "Imaging": {
+      "f1": 0.6305288461538462,
+      "conversion_auc": 0.6434782608695653
+    },
+    "Genomics + Clinical + Behavior": {
+      "f1": 0.8725947934352009,
+      "conversion_auc": 0.8956521739130435
+    },
+    "Genomics + Clinical": {
+      "f1": 0.769662541421519,
+      "conversion_auc": 0.6869565217391305
+    },
+    "Genomics + Behavior": {
+      "f1": 0.6332338999673096,
+      "conversion_auc": 0.9173913043478261
+    },
+    "Genomics": {
+      "f1": 0.5083746898263027,
+      "conversion_auc": 0.5217391304347826
+    },
+    "Clinical + Behavior": {
+      "f1": 0.8950119474313022,
+      "conversion_auc": 0.8956521739130435
+    },
+    "Clinical": {
+      "f1": 0.8629749103942651,
+      "conversion_auc": 0.7521739130434782
+    },
+    "Behavior": {
+      "f1": 0.41608553333807724,
+      "conversion_auc": 0.9260869565217392
+    }
+  },
+  "groups": {
+    "cohort / Simulation": {
+      "n": 48,
+      "f1": 0.8298316355404641,
+      "sensitivity": 0.6,
+      "coverage": 1.0
+    },
+    "sex / F": {
+      "n": 22,
+      "f1": 0.8181818181818182,
+      "sensitivity": 0.6666666666666666,
+      "coverage": 1.0
+    },
+    "sex / M": {
+      "n": 26,
+      "f1": 0.8391941391941391,
+      "sensitivity": 0.5,
+      "coverage": 1.0
+    },
+    "age / 65+": {
+      "n": 26,
+      "f1": 0.9185897435897435,
+      "sensitivity": 0.6666666666666666,
+      "coverage": 1.0
+    },
+    "age / nan": {
+      "n": 5,
+      "f1": 0.34285714285714286,
+      "sensitivity": 0.0,
+      "coverage": 1.0
+    },
+    "age / <65": {
+      "n": 17,
+      "f1": 0.8277526395173455,
+      "sensitivity": 1.0,
+      "coverage": 1.0
+    },
+    "education / <12": {
+      "n": 18,
+      "f1": 0.708994708994709,
+      "sensitivity": 0.25,
+      "coverage": 1.0
+    },
+    "education / 12+": {
+      "n": 30,
+      "f1": 0.8987246376811594,
+      "sensitivity": 0.8333333333333334,
+      "coverage": 1.0
+    },
+    "setting / Urban": {
+      "n": 26,
+      "f1": 0.7972850678733033,
+      "sensitivity": 0.5,
+      "coverage": 1.0
+    },
+    "setting / Rural": {
+      "n": 22,
+      "f1": 0.8679653679653682,
+      "sensitivity": 0.75,
+      "coverage": 1.0
+    }
+  },
+  "baselines": {
+    "Imaging": {
+      "f1": 0.6504857690202518,
+      "conversion_auc": 0.5956521739130435,
+      "sensitivity": 0.4,
+      "specificity": 0.7391304347826086
+    },
+    "Genomics": {
+      "f1": 0.48105910024514675,
+      "conversion_auc": 0.6130434782608696,
+      "sensitivity": 0.6,
+      "specificity": 0.5652173913043478
+    },
+    "Clinical": {
+      "f1": 0.7456202651515151,
+      "conversion_auc": 0.6956521739130435,
+      "sensitivity": 0.5,
+      "specificity": 0.782608695652174
+    },
+    "Behavior": {
+      "f1": 0.49621212121212127,
+      "conversion_auc": 0.9217391304347826,
+      "sensitivity": 0.8,
+      "specificity": 0.9565217391304348
+    }
+  },
+  "synthetic": true,
+  "train": 144,
+  "calibration": 48,
+  "q": 0.9794964790344238,
+  "epochs": 12,
+  "volumes": false
+}

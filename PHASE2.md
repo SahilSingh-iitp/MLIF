@@ -1,0 +1,23 @@
+# Participant workspace
+
+## Audit and design
+The original app/main.py selected a demo ID and ran predict at script startup. Six Streamlit pages consumed context and engine session tuples. No participant store existed. The training CLI, event and genotype utilities, demo checkpoint and evaluation pipeline are independent of the UI. Tests covered the encoders, labels, regression checks and page rendering.
+
+Each local record contains one coded profile, dated visit dictionaries and an optional analysis snapshot. The snapshot stores the input cutoff, selected modalities, probabilities, dropout quantiles, calibration report and model fingerprint. Updates replace the record transactionally with a revision check. Synthetic records stay in memory. CSV uses one row per visit with repeated profile fields and ISO dates. The first visit anchors elapsed months. Missing cells remain null.
+
+The model accepts 35 tabular measurements. Preprocessing returns 86 channels including masks, velocities, tree probabilities and time. The imaging, genomic, clinical and behavior branches contribute 128, 32, 64 and 48 channels. Attention pools a 96-channel bidirectional LSTM sequence. The existing head provides 50 dropout draws and three probabilities. Calibration uses the stored split-conformal threshold. The research workflow masks unavailable inputs and suppresses estimates before the first usable prefix.
+
+## Running
+From Desktop\MLIF use .venv\Scripts\python.exe -m streamlit run app/main.py --server.address 127.0.0.1 or double-click Launch MLIF.cmd. Run tests with .venv\Scripts\python.exe -m pytest -q.
+
+1. Start New Participant Analysis opens a six-step intake. Use an ID such as R100. S followed by four digits is reserved for the demo. The baseline date anchors the record. Leave missing values empty. Saving the last step commits the entire visit. Unsaved drafts remain in the session.
+2. Use Add visit for each follow-up. Select a calendar interval or a custom date. To change a saved visit select its date and choose Edit visit. Follow-up deletion requires confirmation. Correct the baseline by editing it. Compare fields and export observations on the visits screen.
+3. Behavioral drift shows the raw streams before analysis. Check modalities lets you choose a cutoff and included inputs. Run MLIF Analysis creates a result snapshot. The latest successful analysis is retained per record until you change its observations or rerun it.
+4. Continue Existing Analysis opens a saved participant or imports one participant from CSV. Use the downloadable template. Supply id, baseline and date in every row. Keep profile values consistent. For each supplied lab include its collection date and unit. Use pg/mL for ptau217, nfl and gfap, ratio for ab42_40, % for hba1c, mmHg for sbp and dbp, and kg/m² for bmi. Use YYYY-MM-DD. Imported IDs must be new.
+5. Explore Demonstration Dataset opens a separate, session-only simulation. Pick a synthetic ID, choose the visit cutoff and run the analysis. Saved results pages include a summary, prediction CSV, measurement trends, attention, feature and modality removal tests and the checkpoint evaluation. The evaluation is independent of the open participant.
+
+Use only authorized coded records. SQLite defaults to %LOCALAPPDATA%\MLIF\participants.sqlite3. Set MLIF_DB for an alternative file. Local storage is unencrypted and shared by users of this app instance. Use a controlled workstation. Exported CSV and summaries are also sensitive. Do not enter direct identifiers. Synthetic examples cannot be saved in the participant database.
+
+The default checkpoint is synthetic. MLIF_MODEL can point to an independently trained compatible model. The demonstration always uses models/demo. Input units must match training. Only extracted features are entered here. MLIF_SCANS is for trusted preprocessed .npy volumes with a compatible volume model. Carrier-only positives do not establish allele counts. Cadence, brain volume, generic sleep fragmentation, classification and demographics other than age are descriptive. The model expects cadence variability and REM exits separately. CDR limits the prediction window. Dates govern visit ordering and measurement provenance. Changes to records invalidate saved predictions.
+
+The drift tables use the first two scheduled visits and population standard deviation. Zero variance yields no z-score. The trained neural input keeps its original scale floor for nonzero variances. Missingness, selection and distribution shift limit calibration. Feature removal is an exploratory sensitivity analysis. No clinical validity or causal interpretation is established.
