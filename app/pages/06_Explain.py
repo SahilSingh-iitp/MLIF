@@ -11,12 +11,9 @@ p,prob,bounds,report,stats,keep=st.session_state.context
 model,rows,scans=st.session_state.engine
 st.title("Explain estimate")
 st.caption("The model repeats inference after removing one modality at a time, using identical dropout masks.")
-def estimate(groups):
-    with torch.random.fork_rng():
-        torch.manual_seed(41)
-        return predict(model,rows,[int(g in groups) for g in GROUPS],scans)[0][0]
-base=estimate(keep)
-delta=pd.DataFrame({g:100*(base-estimate(set(keep)-{g})) for g in keep},index=LABELS).T
+from src.reporting import contributions
+base,shifts=contributions(st.session_state.engine,keep)
+delta=pd.DataFrame(shifts,index=LABELS).T
 idx=base.argmax()
 name=LABELS[idx]
 top=delta[name].abs().idxmax()

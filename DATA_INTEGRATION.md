@@ -42,3 +42,18 @@ The commands are examples for authorized inputs. No external evaluation has been
 Run external validation once per cohort. Supply the independent review reference after verifying overlap, time windows, related participants, repeated scans and dataset permissions. The evaluator verifies checkpoint and processed-file integrity, endpoint and cohort agreement, available participant fingerprints, and reused source files. Different identifiers or namespaces can hide overlap. Use a controlled identity review before relying on the results. Volume-dependent checkpoints are unsupported by this tabular evaluator.
 
 The evaluator loads fixed weights, tree, statistics and thresholds. It does not fit, recalibrate or tune on the external sample. It reports participant counts, eligible landmarks, supported and excluded rows, joint and separate target metrics, one-vs-rest AUROC, weighted F1, sensitivity, specificity, 10-bin ECE, coverage, mean set size and 14 masked alternatives to the full model. Each ablation uses the same dropout seed and excludes unsupported cutoffs. Compare support counts before comparing metrics. Thresholds fitted on full inputs are descriptive under ablation. Undefined metrics and absent calibration thresholds are null. A real external study must also assess site shift, censoring and small-group disclosure risk.
+
+## ADNI source tables and interim alignment
+
+For approved, coded multi-table CSV releases use adni_align.py before cohort.py. Supply an explicit JSON object with a required clinical key and optional biomarker, imaging and genetics keys. Each value has file (relative CSV path), format (date pattern) and columns (mapping from source names to output names). Map two join keys to coded_id and visit_date in every table. Select only approved fields. Use unique output feature names. The following is a configuration example with placeholder column names, without records.
+
+~~~json
+{"clinical":{"file":"clinical.csv","format":"%Y-%m-%d","columns":{"ID_FIELD":"coded_id","DATE_FIELD":"visit_date","LABEL_FIELD":"status","SCORE_FIELD":"mmse"}}}
+~~~
+
+~~~powershell
+.venv/Scripts/python.exe adni_align.py data/raw config/alignment.json data/interim/release
+.venv/Scripts/python.exe cohort.py ingest data/interim/release/aligned.csv config/adni-release.json data/processed/release
+~~~
+
+Exact participant and date joins preserve missing values. Duplicates, unmatched dates and column collisions require upstream resolution. No carry-forward or nearest-date assignment is performed, including for genetics. Maintain alignment.json with the processed provenance. It links original files to the aligned CSV through hashes. The interim table still contains coded source IDs. Keep all three directories restricted and outside public releases.

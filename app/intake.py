@@ -72,6 +72,7 @@ def form_fields(step,p,v,locked):
         st.caption("CSV columns · "+", ".join(IM+["brain_volume"]))
         file=st.file_uploader("Imaging features CSV",type="csv")
         if file:
+            if file.size>100000: raise ValueError("Imaging CSV exceeds 100 KB.")
             file.seek(0)
             tab=pd.read_csv(file)
             if len(tab)!=1 or set(tab)-set(IM+["brain_volume"]): raise ValueError("Use one row of supported imaging columns.")

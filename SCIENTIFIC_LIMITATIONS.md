@@ -1,0 +1,9 @@
+# Research limits
+
+MLIF is an experimental decision-support prototype. Clinical validity, regulatory compliance and production security have not been established. All bundled checkpoints were trained on simulations. The lab uses a separate simulator that still shares simplified feature relationships. Its calibration shortfall and low converter sensitivity are important limitations.
+
+The CDR endpoint is a proxy for documented progression. It cannot establish AD diagnosis. Future risk is conditional on MCI and is unsupported as a clinical probability. Current-state evaluation excludes censored MCI cases. Sparse visits, missing modalities and incomplete follow-up can bias estimates. Drift needs two distinct baseline measurements and a follow-up. A two-value standard deviation is unstable. The model floors nonzero scales and clips standardized inputs. The descriptive display reports raw z-scores.
+
+Stochastic variation is restricted to the classifier head. Dropout quantiles are not calibrated confidence intervals. Joint conformal coverage needs exchangeability. It need not hold after a change of cohort, landmark or input availability. Masking and attention are descriptive, not causal. Raw MRI preprocessing, speech transcription, actigraphy segmentation, ancestry reference acquisition and cross-site assay harmonization remain outside the dashboard.
+
+Before real-world use obtain approvals and data rights, lock a clinically adjudicated endpoint and source mapping, verify independent identities and timestamps, fit and calibrate on appropriate populations and evaluate on untouched cohorts. Investigate subgroup performance, calibration, missingness and abstention. Secure deployment requires authentication, authorization, encryption, access logging, retention controls and an independent review.

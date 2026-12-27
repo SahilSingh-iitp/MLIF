@@ -85,6 +85,7 @@ def frame(p,visits,demo=False):
     return df
 
 def read_csv(source):
+    if getattr(source,"size",0)>5_000_000: raise ValueError("CSV exceeds 5 MB.")
     df=pd.read_csv(source,dtype=str,keep_default_na=False)
     if df.empty or not {"id","date","baseline"}<=set(df): raise ValueError("Require id, baseline and date.")
     if set(df)-set(PROFILE+FIELDS+["month","origin"]): raise ValueError("Unexpected columns. Use the workspace template.")
@@ -95,6 +96,9 @@ def read_csv(source):
             values=df.loc[df[k]!="",k].unique()
             if len(values)>1: raise ValueError("Import one consistent participant profile.")
             if len(values): p[k]=values[0]
+    if len(df)>500: raise ValueError("Maximum 500 visits per upload.")
+    for k in ["classification","imaging"]:
+        if k in df and not df[k].str.fullmatch(r"[\w /()-]{0,40}").all(): raise ValueError("Invalid descriptive field.")
     return p,checked(p,df.to_dict("records"))
 
 def export(df,demo=False):
@@ -112,8 +116,10 @@ def changes(df,keys):
 
 def database():
     path=Path(os.getenv("MLIF_DB",Path(os.getenv("LOCALAPPDATA",Path.home()))/"MLIF"/"participants.sqlite3"))
-    path.parent.mkdir(parents=True,exist_ok=True)
+    path.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
+    if path.is_symlink(): raise ValueError("Use a local database file.")
     db=sqlite3.connect(path)
+    if os.name!="nt": path.chmod(0o600)
     db.execute("CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY, rev INTEGER, payload TEXT)")
     return db
 

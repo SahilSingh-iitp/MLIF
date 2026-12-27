@@ -37,3 +37,37 @@ Thumbs.db
 
 # Logs
 *.log
+# Local research material
+data/
+raw/
+interim/
+processed/
+results/
+*.csv
+*.tsv
+*.parquet
+*.sqlite*
+*.db*
+*.npy
+*.npz
+*.nii*
+*.dcm
+*.jsonl
+.streamlit/secrets.toml
+.pytest_cache/
+models/*
+!models/demo/
+!models/audited/
+!models/bounded/
+!models/demo/model.pt
+!models/audited/model.pt
+!models/bounded/model.pt
+!models/demo/demo.csv
+!models/audited/demo.csv
+!models/bounded/demo.csv
+!models/demo/stats.npz
+!models/audited/stats.npz
+!models/bounded/stats.npz
+!audit/**/ablations.csv
+!audit/**/dropout_seeds.csv
+!audit/**/synthetic_test.npz

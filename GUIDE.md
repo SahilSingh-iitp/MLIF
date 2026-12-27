@@ -10,7 +10,7 @@ For a fresh installation use Python 3.11 with the commands below from the projec
 py -3.11 -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements.txt
 .venv/Scripts/python.exe -m pytest -q
-.venv/Scripts/python.exe run.py --compare
+
 .venv/Scripts/python.exe -m streamlit run app/main.py --server.address 127.0.0.1
 ```
 
@@ -38,7 +38,7 @@ For PRS, supply a variant,beta table and two dosage matrices with variant names 
 
 ```powershell
 .venv/Scripts/python.exe prepare_visits.py visits.csv ready.csv --events events.csv --genotypes dosages.csv --reference panel.csv --weights effects.csv
-.venv/Scripts/python.exe run.py --csv ready.csv --holdout TLSA --compare --out models/research
+.venv/Scripts/python.exe run.py --csv ready.csv --dataset-type real --holdout TLSA --compare --out models/research
 $env:MLIF_MODEL="models/research"
 .venv/Scripts/python.exe -m streamlit run app/main.py --server.address 127.0.0.1
 ```
@@ -52,3 +52,10 @@ Training uses all eligible visit prefixes. CDR 0 is labeled stable at the visit.
 Calibration and testing use the first eligible visit from month 12 for each participant. The 50 stochastic draws vary only the classification head. The displayed empirical quantiles describe model variation. Split conformal classification uses the finite-sample 95% quantile of one minus true class probability. Its coverage target concerns class membership under exchangeability. It does not establish probability interval coverage or guarantee performance across cohorts. The 35-point abstention threshold is a design choice. Evaluation scores use argmax before abstention. Conversion metrics, Kaplan–Meier curves and concordance use MCI index visits. Subgroup estimates may be unstable.
 
 The proposal's named-cohort benchmarks, reference-panel adaptation, prospective evaluation, ethics approvals and challenge submission remain outstanding. No external data or submission is included.
+
+## v1.0 workspace
+
+No training step is needed to launch the packaged checkpoints. Choose bounded for the corrected synthetic demonstration. Start with Explore Demonstration Dataset, select an ID, then choose Check modalities and Run MLIF Analysis. Use Research Reports to download the detailed participant report. The separate Experimental Validation Lab opens a saved synthetic report and can run the experiment again. The release includes no authorized external results.
+
+Changing checkpoint clears active predictions and synthetic observations. Saved research visits persist. Select the original checkpoint and reopen the participant to recover compatible saved results. The default database is under %LOCALAPPDATA%\MLIF. Restrict access using the local operating system account. SQLite is not encrypted. The launcher binds only to loopback. Do not expose this instance or share exports with external services. Research imports are limited to 5 MB and 500 visits. Imaging uploads accept one numeric row up to 100 KB.
+

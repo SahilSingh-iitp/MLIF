@@ -23,12 +23,12 @@ def begin(index=None):
 def landing():
     st.title("MLIF")
     st.header("Multimodal Longitudinal Intelligence Framework")
-    st.write("Understanding cognitive trajectories through multimodal biomarker fusion and behavioral drift analytics.")
-    st.write("MLIF helps researchers study cognitive decline associated with Alzheimer's Disease and Mild Cognitive Impairment using repeated observations.")
-    for col,(label,note,route) in zip(st.columns(3),[
+    st.write("An uncertainty-guided research framework for studying cognitive decline trajectories through multimodal biomarker fusion and behavioral drift analytics.")
+    for col,(label,note,route) in zip(st.columns(2)+st.columns(2),[
         ("Start New Participant Analysis","Create a coded profile and record a baseline.","Intake"),
         ("Continue Existing Analysis","Open a local record or import dated observations.","Participants"),
-        ("Explore Demonstration Dataset","Explore synthetic research data in a separate session workspace.","Demo")]):
+        ("Explore Demonstration Dataset","Explore synthetic research data in a separate session workspace.","Demo"),
+        ("Experimental Validation Lab","Test frozen models on an independent synthetic population.","Experimental Validation")]):
         with col.container(border=True):
             st.write(note)
             if st.button(label,type="primary" if route=="Intake" else "secondary",use_container_width=True):

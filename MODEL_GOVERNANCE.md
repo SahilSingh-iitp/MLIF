@@ -2,7 +2,7 @@
 
 ## Selection
 
-Open the sidebar **Checkpoint** control before entering a participant. The default remains **demo**. Choose **bounded** for demonstrations of the corrected synthetic pipeline. Switching clears the active session, including an unsaved draft. Saved participants remain in SQLite. Open the record again and explicitly run analysis. A saved result is hidden if its artifact fingerprint or recorded manifest no longer matches. The selected name, architecture and source designation appear above the workspace. Expand **Checkpoint metadata** to inspect training configuration, evaluation and provenance. The selected synthetic folder supplies its own demo CSV.
+Open the sidebar **Checkpoint** control before entering a participant. The default remains **demo**. Choose **bounded** for demonstrations of the corrected synthetic pipeline. Switching invalidates active estimates and clears the synthetic workspace. Save any draft first. Saved participants remain in SQLite. Open the record again and explicitly run analysis. A saved result is hidden if its artifact fingerprint or recorded manifest no longer matches. The selected name, architecture and source designation appear above the workspace. Expand **Checkpoint metadata** to inspect training configuration, evaluation and provenance. The selected synthetic folder supplies its own demo CSV.
 
 | Checkpoint | Training source | Training participants | Protocol | Weighted F1 | Sensitivity | Date estimate UTC |
 |---|---|---:|---|---:|---:|---|
@@ -30,3 +30,4 @@ $env:MLIF_MODEL = "models/run-001"
 Record a dataset release, approved use, endpoint definition, split and thresholds before evaluating. Review source mappings and missingness. Save the full manifest, logs, calibration report and environment with the weights. Review transportability, limitations and subgroup results before promoting a candidate. A real-data designation describes provenance only. No clinical approval is implied.
 
 [Prediction targets](PREDICTION_TARGETS.md) · [Data integration](DATA_INTEGRATION.md) · [Reproduction](REPRODUCIBILITY.md)
+
